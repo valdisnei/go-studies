@@ -1,0 +1,15 @@
+# binários compilados
+*.exe
+calculator
+server
+client
+
+# perfis do pprof
+*.out
+*.pb.gz
+
+# dados locais
+tasks.json
+
+# ambiente
+.env

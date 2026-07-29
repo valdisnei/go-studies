@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - cli-calculator
+          - go-pointers-slices
+          - task-crud
+          - go-scraper
+          - go-grpc-tasks
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+          cache: false
+
+      - name: gofmt
+        working-directory: ${{ matrix.project }}
+        run: test -z "$(gofmt -l .)"
+
+      - name: vet
+        working-directory: ${{ matrix.project }}
+        run: go vet ./...
+
+      - name: test
+        working-directory: ${{ matrix.project }}
+        run: go test -race ./...
