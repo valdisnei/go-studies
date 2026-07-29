@@ -1,4 +1,5 @@
 # Go Studies
+![Tests](https://github.com/valdisnei/go-studies/actions/workflows/test.yml/badge.svg)
 
 Projetos construídos durante meu aprendizado de Go, partindo de
 fundamentos até sistemas distribuídos com observabilidade.
